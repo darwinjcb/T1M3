@@ -1,4 +1,4 @@
-// prisma/esquema-usuario.prisma
+// prisma/esquema-usuario.prisma:
 
 // === GENERATOR Y DATASOURCE ===
 generator usuarioClient {

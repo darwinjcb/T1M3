@@ -1,4 +1,4 @@
-// src/prisma/prisma.profesor.config.ts
+// prisma/prisma.profesor.config.ts:
 
 import 'dotenv/config'
 import { defineConfig, env } from 'prisma/config'

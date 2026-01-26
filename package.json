@@ -31,11 +31,8 @@
     "prisma:desplegar:carrera": "npx prisma migrate deploy --config=prisma/prisma.carrera.config.ts",
     "prisma:estudio:carrera": "npx prisma studio --config=prisma/prisma.carrera.config.ts",
     "prisma:generar:todo": "npm run prisma:generar:usuario && npm run prisma:generar:profesor && npm run prisma:generar:carrera",
-    "prisma:seed": "npx prisma db seed",
-    "prisma:semilla": "ts-node prisma/seed.ts"
-  },
-  "prisma": {
-    "seed": "ts-node prisma/seed.ts"
+    "prisma:bdseed": "npx prisma db seed",
+    "prisma:seedts": "ts-node prisma/seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
@@ -46,6 +43,7 @@
     "@prisma/client": "^7.1.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.3",
+    "dotenv": "^17.2.3",
     "pg": "^8.16.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"

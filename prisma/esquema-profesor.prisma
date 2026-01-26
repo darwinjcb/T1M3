@@ -1,5 +1,4 @@
-// prisma/esquema-profesor.prisma
-
+// prisma/esquema-profesor.prisma:
 generator profesorClient {
   provider = "prisma-client-js"
   //output   = "./generated/profesor"

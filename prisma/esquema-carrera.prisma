@@ -1,4 +1,4 @@
-// prisma/esquema-carrera.prisma
+// prisma/esquema-carrera.prisma:
 
 generator carreraClient {
   provider = "prisma-client-js"
