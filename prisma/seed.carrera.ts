@@ -1,17 +1,16 @@
 // prisma/seed.carrera.ts:
 
-import { cargarEnv } from './utils/env';
-cargarEnv();
-
+import 'dotenv/config';
 import { seedCarrera } from './seeds/carrera.seed';
 
 async function main() {
-  console.log('🚀 Ejecutando seed CARRERA...');
+  console.log('🚀 Ejecutando seed de CARRERA...');
   await seedCarrera();
-  console.log('🎉 Seed CARRERA terminado.');
 }
 
-main().catch((e) => {
-  console.error('❌ Error en seed CARRERA:', e);
-  process.exit(1);
-});
+main()
+  .then(() => console.log('🎉 Seed CARRERA OK'))
+  .catch((e) => {
+    console.error('❌ Error seed CARRERA:', e);
+    process.exit(1);
+  });

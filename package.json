@@ -32,7 +32,9 @@
     "prisma:estudio:carrera": "npx prisma studio --config=prisma/prisma.carrera.config.ts",
     "prisma:generar:todo": "npm run prisma:generar:usuario && npm run prisma:generar:profesor && npm run prisma:generar:carrera",
     "prisma:bdseed": "npx prisma db seed",
-    "prisma:seedts": "ts-node prisma/seed.ts"
+    "prisma:seedts:usuario": "ts-node prisma/seed.usuario.ts",
+    "prisma:seedts:carrera": "ts-node prisma/seed.carrera.ts",
+    "prisma:seedts:profesor": "ts-node prisma/seed.profesor.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

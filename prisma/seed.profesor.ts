@@ -1,17 +1,16 @@
 // prisma/seed.profesor.ts:
 
-import { cargarEnv } from './utils/env';
-cargarEnv();
-
+import 'dotenv/config';
 import { seedProfesor } from './seeds/profesor.seed';
 
 async function main() {
-    console.log('🚀 Ejecutando seed PROFESOR...');
+    console.log('🚀 Ejecutando seed de PROFESOR...');
     await seedProfesor();
-    console.log('🎉 Seed PROFESOR terminado.');
 }
 
-main().catch((e) => {
-    console.error('❌ Error en seed PROFESOR:', e);
-    process.exit(1);
-});
+main()
+    .then(() => console.log('🎉 Seed PROFESOR OK'))
+    .catch((e) => {
+        console.error('❌ Error seed PROFESOR:', e);
+        process.exit(1);
+    });

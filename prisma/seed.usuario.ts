@@ -1,17 +1,16 @@
 // prisma/seed.usuario.ts:
 
-import { cargarEnv } from './utils/env';
-cargarEnv();
-
+import 'dotenv/config';
 import { seedUsuario } from './seeds/usuario.seed';
 
 async function main() {
-    console.log('🚀 Ejecutando seed USUARIO...');
+    console.log('🚀 Ejecutando seed de USUARIO...');
     await seedUsuario();
-    console.log('🎉 Seed USUARIO terminado.');
 }
 
-main().catch((e) => {
-    console.error('❌ Error en seed USUARIO:', e);
-    process.exit(1);
-});
+main()
+    .then(() => console.log('🎉 Seed USUARIO OK'))
+    .catch((e) => {
+        console.error('❌ Error seed USUARIO:', e);
+        process.exit(1);
+    });
