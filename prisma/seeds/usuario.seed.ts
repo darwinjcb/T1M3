@@ -1,13 +1,20 @@
 // prisma/seeds/usuario.seed.ts
+// prisma/seeds/usuario.seed.ts
 import { PrismaClient as PrismaUsuarioClient } from '@prisma/client-usuario';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { Pool } from 'pg';
 
-export async function seedUsuario(prisma?: PrismaUsuarioClient) {
-  const client = prisma ?? new PrismaUsuarioClient();
+export async function seedUsuario() {
+  const url = process.env.DATABASE_URL_USUARIO;
+  if (!url) throw new Error('Falta DATABASE_URL_USUARIO en el .env');
+
+  const pool = new Pool({ connectionString: url });
+  const adapter = new PrismaPg(pool);
+  const prisma = new PrismaUsuarioClient({ adapter });
 
   try {
-    console.log('🌱 Seed USUARIO (RBAC)...');
+    console.log('🌱 Seeding USUARIO (RBAC)...');
 
-    // Roles base
     const roles = [
       { nombre: 'ADMIN', descripcion: 'Rol administrador', esSistema: true },
       { nombre: 'DOCENTE', descripcion: 'Rol docente', esSistema: true },
@@ -15,14 +22,13 @@ export async function seedUsuario(prisma?: PrismaUsuarioClient) {
     ];
 
     for (const r of roles) {
-      await client.rol.upsert({
+      await prisma.rol.upsert({
         where: { nombre: r.nombre },
-        update: { descripcion: r.descripcion, esSistema: r.esSistema },
+        update: {},
         create: r,
       });
     }
 
-    // Permisos base
     const permisos = [
       { codigo: 'USUARIO_CREAR', descripcion: 'Crear usuarios', categoria: 'USUARIOS' },
       { codigo: 'USUARIO_LEER', descripcion: 'Leer usuarios', categoria: 'USUARIOS' },
@@ -36,19 +42,19 @@ export async function seedUsuario(prisma?: PrismaUsuarioClient) {
     ];
 
     for (const p of permisos) {
-      await client.permiso.upsert({
+      await prisma.permiso.upsert({
         where: { codigo: p.codigo },
         update: { descripcion: p.descripcion, categoria: p.categoria },
         create: p,
       });
     }
 
-    // Asignar todos los permisos al rol ADMIN
-    const rolAdmin = await client.rol.findUnique({ where: { nombre: 'ADMIN' } });
+    const rolAdmin = await prisma.rol.findUnique({ where: { nombre: 'ADMIN' } });
     if (!rolAdmin) throw new Error('No se encontró el rol ADMIN');
 
-    const permisosDb = await client.permiso.findMany();
-    await client.rolPermiso.createMany({
+    const permisosDb = await prisma.permiso.findMany();
+
+    await prisma.rolPermiso.createMany({
       data: permisosDb.map((permiso) => ({
         rolId: rolAdmin.id,
         permisoId: permiso.id,
@@ -56,8 +62,22 @@ export async function seedUsuario(prisma?: PrismaUsuarioClient) {
       skipDuplicates: true,
     });
 
+    await prisma.usuario.upsert({
+      where: { email: 'admin@t1m3.com' },
+      update: { rolId: rolAdmin.id, activo: true },
+      create: {
+        nombre: 'Administrador',
+        email: 'admin@t1m3.com',
+        passwordHash: 'SEED_TEMP_HASH',
+        tipoUsuario: 'OTRO',
+        rolId: rolAdmin.id,
+        activo: true,
+      },
+    });
+
     console.log('✅ Seed USUARIO completado.');
   } finally {
-    if (!prisma) await client.$disconnect();
+    await prisma.$disconnect();
+    await pool.end();
   }
 }
